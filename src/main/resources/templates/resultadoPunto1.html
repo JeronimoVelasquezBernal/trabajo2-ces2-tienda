@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Punto 1</title>
+    <style> body { font-family: sans-serif; } li { margin-bottom: 5px; }</style>
+</head>
+<body>
+<h1 th:text="${titulo}">Título Punto 1</h1>
+
+<h2>Desarrollador Principal</h2>
+<p th:text="${desarrollador.nombre} + ' (' + ${desarrollador.generoPrincipal} + ', ' + ${desarrollador.plataformaPrincipal} + ')'"></p>
+
+<h2>Videojuegos Stack (Estrategia/PC)</h2>
+<ul>
+    <li th:each="juego : ${juegosStack}"
+        th:text="${juego.nombre} + ' - Ventas: ' + ${juego.ventasMensuales}"></li>
+</ul>
+
+<h2>Videojuegos Asignados al Desarrollador (Deque)</h2>
+<ul>
+    <li th:each="juego : ${juegosDequeDev}"
+        th:text="${juego.nombre}"></li>
+</ul>
+
+</body>
+</html>

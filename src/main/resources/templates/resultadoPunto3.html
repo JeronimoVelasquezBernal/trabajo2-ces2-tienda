@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Punto 3</title>
+    <style> body { font-family: sans-serif; } li { margin-bottom: 5px; }</style>
+</head>
+<body>
+<h1 th:text="${titulo}">Título Punto 3</h1>
+
+<h2>Nombres de videojuegos en la plataforma PLAYSTATION</h2>
+<ul th:if="${!juegosFiltrados.isEmpty()}">
+    <li th:each="juego : ${juegosFiltrados}" th:text="${juego.nombre}"></li>
+</ul>
+<p th:if="${juegosFiltrados.isEmpty()}">(Ninguno encontrado)</p>
+
+</body>
+</html>

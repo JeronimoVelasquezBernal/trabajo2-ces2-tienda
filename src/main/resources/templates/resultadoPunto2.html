@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Punto 2</title>
+    <style> body { font-family: sans-serif; } li { margin-bottom: 5px; }</style>
+</head>
+<body>
+<h1 th:text="${titulo}">Título Punto 2</h1>
+
+<h2>Recorriendo Stack (convertido a Lista) con th:each</h2>
+<ul>
+    <li th:each="juego : ${juegosStack}"
+        th:text="${juego.nombre} + ' (' + ${juego.genero} + ', ' + ${juego.plataforma} + ')'"></li>
+</ul>
+
+<h2>Recorriendo Deque del Desarrollador (convertido a Lista) con th:each</h2>
+<ul>
+    <li th:each="juego : ${juegosDequeDev}"
+        th:text="${juego.nombre} + ' (' + ${juego.genero} + ', ' + ${juego.plataforma} + ')'"></li>
+</ul>
+
+</body>
+</html>
